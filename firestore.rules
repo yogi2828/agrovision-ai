@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow get, list, create, update, delete: if isOwner(userId);
+
+      match /diseaseHistory/{recordId} {
+        allow get, list, create, update, delete: if isOwner(userId);
+      }
+
+      match /chatHistory/{messageId} {
+        allow get, list, create, update, delete: if isOwner(userId);
+      }
+    }
+  }
+}

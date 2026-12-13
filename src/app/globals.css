@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 20% 98%;
+    --foreground: 160 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 30% 12%;
+    --primary: 158 84% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 155 30% 94%;
+    --secondary-foreground: 160 35% 15%;
+    --muted: 150 20% 94%;
+    --muted-foreground: 160 15% 42%;
+    --accent: 158 50% 92%;
+    --accent-foreground: 160 40% 12%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 155 25% 88%;
+    --input: 155 25% 88%;
+    --ring: 158 84% 38%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 160 35% 4%;
+    --foreground: 150 20% 97%;
+    --card: 160 30% 7%;
+    --card-foreground: 150 20% 97%;
+    --popover: 160 30% 7%;
+    --popover-foreground: 150 20% 97%;
+    --primary: 158 84% 45%;
+    --primary-foreground: 160 40% 5%;
+    --secondary: 160 25% 12%;
+    --secondary-foreground: 150 20% 97%;
+    --muted: 160 25% 11%;
+    --muted-foreground: 155 15% 72%;
+    --accent: 160 25% 14%;
+    --accent-foreground: 150 20% 97%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 158 30% 16%;
+    --input: 158 30% 16%;
+    --ring: 158 84% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-emerald-500/30 selection:text-emerald-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.4);
+}
+
+@media print {
+  header, nav, footer, button, .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
